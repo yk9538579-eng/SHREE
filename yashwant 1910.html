@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Library For Self Study</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5fbfc;
+    color:#333333c7;
+}
+
+header{
+    background:linear-gradient(135deg,#003b8e,#0a5cc2);
+    color:#fff;
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:50px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#ff7a00;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.section{
+    padding:60px 10%;
+}
+
+.section h2{
+    text-align:center;
+    color:#003b8e;
+    margin-bottom:30px;
+}
+
+.facilities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.timing{
+    max-width:700px;
+    margin:auto;
+}
+
+.timing table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+.timing th,
+.timing td{
+    border:1px solid #ddd;
+    padding:15px;
+    text-align:center;
+}
+
+.timing th{
+    background:#003b8e;
+    color:white;
+}
+
+/* Booking */
+
+.counter{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#003b8e;
+    margin-bottom:20px;
+}
+
+.seat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.seat{
+    padding:15px;
+    border-radius:10px;
+    color:white;
+    text-align:center;
+    font-weight:bold;
+}
+
+.available{
+    background:#28a745;
+}
+
+.booked{
+    background:#dc3545;
+}
+
+.booking-form{
+    max-width:550px;
+    margin:auto;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+.booking-form button{
+    background:#25c7d3;
+    color:rgb(255, 255, 255);
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.contact{
+    background:#004c8e;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer{
+    background:#001f4d;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Shree Library</h1>
+    <p>For Self Study</p>
+    <p>Focus • Study • Succeed</p>
+
+    <a href="tel:9229747509" class="btn">
+        Call Now
+    </a>
+</header>
+
+<section class="section">
+
+<h2>Our Facilities</h2>
+
+<div class="facilities">
+
+<div class="card">📶 Free Wi-Fi 5G</div>
+<div class="card">💧 RO Water</div>
+<div class="card">😌 Peaceful Atmosphere</div>
+<div class="card">📚 Sufficient Study Space</div>
+<div class="card">🔌 Personal Desk & Charging</div>
+<div class="card">📰 Daily Newspaper</div>
+<div class="card">❄️ Full AC Hall</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Library Timing</h2>
+
+<div class="timing">
+
+<table>
+
+<tr>
+<th>Shift</th>
+<th>Time</th>
+</tr>
+
+<tr>
+<td>1st Shift</td>
+<td>6:00 AM - 10:00 AM</td>
+</tr>
+
+<tr>
+<td>2nd Shift</td>
+<td>10:00 AM - 2:00 PM</td>
+</tr>
+
+<tr>
+<td>3rd Shift</td>
+<td>2:00 PM - 6:00 PM</td>
+</tr>
+
+<tr>
+<td>4th Shift</td>
+<td>6:00 PM - 10:00 PM</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>📚 Smart Seat Booking</h2>
+
+<div class="counter">
+Available Seats:
+<span id="availableCount"></span>
+</div>
+
+<div class="seat-grid" id="seatGrid"></div>
+
+<div class="booking-form">
+
+<form id="bookingForm">
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+<input
+type="tel"
+id="mobile"
+placeholder="Mobile Number"
+required>
+
+<input
+type="date"
+id="bookingDate"
+required>
+
+<input
+type="time"
+id="bookingTime"
+required>
+
+<select id="seatSelect" required>
+<option value="">Select Seat</option>
+</select>
+
+<select id="shift" required>
+
+<option value="">Select Shift</option>
+
+<option>6 AM - 10 AM</option>
+<option>10 AM - 2 PM</option>
+<option>2 PM - 6 PM</option>
+<option>6 PM - 10 PM</option>
+<option>full day </option>
+<option>full day + full night</option>
+
+</select>
+<select id="paymentMethod" required>
+<option value="">Payment Method</option>
+<option>PhonePe</option>
+<option>Google Pay</option>
+<option>Paytm</option>
+</select>
+
+<select id="paymentStatus" required>
+
+<option value="">Payment Status</option>
+
+<option value="Paid">Paid</option>
+<option value="Unpaid">Unpaid</option>
+
+</select>
+
+<button type="submit">
+Book via WhatsApp
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="facilities">
+
+<div class="card">
+<h3>⏰ Open Today</h3>
+<p>6:00 AM - 10:00 PM</p>
+</div>
+
+<div class="card">
+<h3>💰 Monthly Fee</h3>
+<p>₹399 / Month</p>
+</div>
+
+<div class="card">
+<h3>🪑 Total Seats</h3>
+<p>34 Seats</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact">
+
+<h2>Contact Us</h2>
+
+<h3>📞 9229747509</h3>
+
+<p>
+Shayamagadh Haat Road<br>
+Near Shiv Mandir<br>
+Katihar Mor (Sonaili)
+</p>
+
+</section>
+
+<footer>
+
+The Right Place For Your Bright Future!
+
+</footer>
+
+<a
+href="https://wa.me/917717728921"
+class="whatsapp">
+💬
+</a>
+
+<script>
+
+const totalSeats = 34;
+
+const bookedSeats = [3,8,15,22];
+
+const seatGrid =
+document.getElementById("seatGrid");
+
+const seatSelect =
+document.getElementById("seatSelect");
+
+for(let i=1;i<=totalSeats;i++){
+
+    const seat =
+    document.createElement("div");
+
+    if(bookedSeats.includes(i)){
+
+        seat.className =
+        "seat booked";
+
+        seat.innerHTML =
+        `Seat ${i}<br>Booked`;
+
+    }else{
+
+        seat.className =
+        "seat available";
+
+        seat.innerHTML =
+        `Seat ${i}<br>Available`;
+
+        let option =
+        document.createElement("option");
+
+        option.value=i;
+        option.textContent=
+        `Seat ${i}`;
+
+        seatSelect.appendChild(option);
+    }
+
+    seatGrid.appendChild(seat);
+}
+
+document.getElementById("availableCount")
+.innerText =
+totalSeats-bookedSeats.length
++ "/" + totalSeats;
+
+document
+.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name =
+document.getElementById("name").value;
+
+let mobile =
+document.getElementById("mobile").value;
+
+let date =
+document.getElementById("bookingDate").value;
+
+let time =
+document.getElementById("bookingTime").value;
+
+let seat =
+document.getElementById("seatSelect").value;
+
+let shift =
+document.getElementById("shift").value;
+
+let payment =
+document.getElementById("paymentStatus").value;
+
+let message =
+`📚 Shree Library Booking
+
+Name: ${name}
+Mobile: ${mobile}
+
+Date: ${date}
+Time: ${time}
+
+Seat No: ${seat}
+Shift: ${shift}
+
+Payment: ${payment}`;
+
+let whatsappURL =
+`https://wa.me/917717728921?text=${encodeURIComponent(message)}`;
+
+window.open(
+whatsappURL,
+"_blank"
+);
+
+});
+
+</script>
+
+</body>
+</html>
